@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/RcCarSimulator.ConsoleApp/RcCarSimulator.ConsoleApp.csproj" />
+    <Project Path="src/RcCarSimulator.Core/RcCarSimulator.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/RcCarSimulator.Tests/RcCarSimulator.Tests.csproj" />
+  </Folder>
+</Solution>
