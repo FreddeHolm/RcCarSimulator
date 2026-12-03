@@ -6,6 +6,13 @@ public sealed class Simulator
         Room room,
         MonsterTruck truck,
         IEnumerable<Command> commands)
+        => Run(room, truck, commands, null);
+
+    public SimulationResult Run(
+        Room room,
+        MonsterTruck truck,
+        IEnumerable<Command> commands,
+        Action<SimulationStep>? onStep)
     {
         ArgumentNullException.ThrowIfNull(room);
         ArgumentNullException.ThrowIfNull(truck);
@@ -35,6 +42,9 @@ public sealed class Simulator
                     command,
                     nextTruck.Position);
 
+                onStep?.Invoke(new SimulationStep(
+                    stepNumber, command, currentTruck, collision));
+
                 return new SimulationResult(
                     currentTruck.Position,
                     currentTruck.Heading,
@@ -42,6 +52,8 @@ public sealed class Simulator
             }
 
             currentTruck = nextTruck;
+            onStep?.Invoke(new SimulationStep(
+                stepNumber, command, currentTruck, null));
         }
 
         return new SimulationResult(
