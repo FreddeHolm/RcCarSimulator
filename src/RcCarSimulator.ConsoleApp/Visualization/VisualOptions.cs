@@ -4,7 +4,7 @@ namespace RcCarSimulator.ConsoleApp.Visualization;
 
 public sealed record VisualOptions(bool Enabled, int DelayMilliseconds)
 {
-    public const int DefaultDelay = 200;
+    public const int DefaultDelay = 400;
     public const int MaximumDelay = 1000;
 
     public static bool TryParse(string[] args, out VisualOptions options, out string error)
